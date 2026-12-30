@@ -1,216 +1,223 @@
-# 🏥 AI-Diseases Prediction App
 
-An AI-powered multi-feature healthcare web application built with **Streamlit**, combining machine learning models, NLP, and rich UI design to assist with disease prediction, drug recommendation, heart disease risk assessment, and AI medical chat.
+# 🏥 Telemedicine with AI Symptom Chatbot
 
----
+### An AI-powered healthcare research and decision-support prototype
 
-## 🚀 How to Run
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Machine Learning](https://img.shields.io/badge/Machine_Learning-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
+![Research](https://img.shields.io/badge/Research-ICEI_2026-blue?style=for-the-badge)
 
-```bash
-# Make sure you are in the project root
-cd "AI-Diseases Prediction"
+## 📌 Project Overview
 
-# Activate virtual environment (Windows)
-venv\Scripts\activate
+Telemedicine with AI Symptom Chatbot is a multi-feature healthcare research prototype that integrates machine learning, natural language processing, explainable AI and interactive web technologies.
 
-# Run the app
-streamlit run home.py
+The project explores how artificial intelligence can support healthcare information retrieval, symptom classification and risk assessment through a unified Streamlit application.
+
+> This project is intended for research and educational demonstrations only. It is not a clinically validated diagnostic system and must not be used for medical decisions, prescribing or medication substitution.
+
+## 🎓 Research Contribution
+
+Presented at the 3rd International Conference on Emerging Trends and Innovations in ICT (ICEI 2026).
+
+The project explores the application of artificial intelligence and machine learning in healthcare assistance.
+
+## 📊 Project at a Glance
+
+| Component | Documented Scope |
+|---|---|
+| Application Modules | 5 |
+| Disease Categories | 41 |
+| Symptom Features | 132 |
+| Disease Training Records | 4,920 |
+| Medicine Dataset | 10,000+ entries |
+| Heart Risk Input Features | 22 |
+| Heart Disease Dataset | BRFSS 2022 |
+| Application Framework | Streamlit |
+
+Dataset counts are based on existing project documentation.
+
+## 🚀 Core Features
+
+### 1. Disease Prediction
+
+- Random Forest classification.
+- Symptom-based feature engineering.
+- Substring and fuzzy keyword matching.
+- Disease information retrieval.
+- Structured presentation of model predictions.
+
+### 2. Medicine Similarity Analysis
+
+- Content-based recommendation techniques.
+- Cosine similarity.
+- Precomputed similarity matrix.
+- Ranked medicine information retrieval.
+
+Similarity scores do not establish therapeutic equivalence or safe medication substitution.
+
+### 3. Heart Disease Risk Assessment
+
+- EasyEnsembleClassifier and LightGBM.
+- CatBoostEncoder for categorical data.
+- Structured demographic, medical and lifestyle features.
+- SHAP-based model explainability.
+- Interactive visualization of model output.
+
+The generated scores have not been established as clinically calibrated risk estimates.
+
+### 4. Medibot — AI Symptom Chatbot
+
+- SentenceTransformer embeddings.
+- Semantic similarity matching.
+- Predefined healthcare knowledge dataset.
+- Keyword-based fallback responses.
+- Multilingual response translation.
+
+### 5. Hospital Search Interface
+
+- Location-based hospital searches.
+- Specialty selection.
+- Google Maps integration.
+- Interactive search interface.
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Frontend | Streamlit, HTML, CSS |
+| Machine Learning | Scikit-learn, Random Forest, LightGBM |
+| Class Imbalance | Imbalanced-learn, EasyEnsembleClassifier |
+| Feature Engineering | Category Encoders |
+| NLP | Sentence Transformers, MiniLM |
+| Explainable AI | SHAP |
+| Visualization | Plotly |
+| Data Processing | Pandas, NumPy |
+| Model Serialization | Joblib, Pickle |
+| Additional Included Dependencies | LangChain, FAISS, Groq |
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[Streamlit User Interface] --> B[Disease Prediction]
+    A --> C[Medicine Similarity]
+    A --> D[Heart Risk Assessment]
+    A --> E[Medibot]
+    A --> F[Hospital Search]
+
+    B --> G[Random Forest]
+    C --> H[Cosine Similarity]
+    D --> I[EasyEnsemble and LightGBM]
+    I --> J[SHAP Explainability]
+    E --> K[SentenceTransformer]
+    F --> L[Google Maps]
+
+    G --> M[Experimental Results]
+    H --> M
+    J --> M
+    K --> M
+    L --> M
 ```
 
-App will open at: **http://localhost:8501**
+## 📁 Repository Structure
 
----
-
-## 📁 Project Structure
-
-```
-AI-Diseases Prediction/
-├── home.py                          # Main landing page
+```text
+Telemedicine-Chart-with-AI-Symptom-Chart-Bot/
+├── Disease Prediction and recommendation/
+├── Drug Recommendation/
+├── heart_disease_risk_assessment/
+├── medibot/
+├── data/
+├── models/
 ├── pages/
 │   ├── 1_Disease-Prediction-and-medical-recommendation.py
 │   ├── 2_drug_recommendation.py
 │   ├── 3_heart_Disease_Risk_Assesment.py
 │   ├── 4_Medibot.py
 │   └── 5_Hospital_Recommendation.py
-├── models/
-│   ├── first_feature_models/
-│   │   └── RandomForest.pkl          # Disease prediction model
-│   ├── second_feature_models/
-│   │   ├── medicine_dict.pkl         # Drug name dictionary
-│   │   └── similarity.joblib         # Cosine similarity matrix
-│   └── third_feature_models/
-│       ├── best_model.pkl            # Heart disease EasyEnsemble+LightGBM
-│       └── cbe_encoder.pkl           # CatBoost encoder for heart inputs
-├── data/
-│   ├── Disease-Prediction-and-Medical dataset/
-│   │   ├── Training.csv              # Model training data (4,920 rows, 41 diseases)
-│   │   ├── symptoms_df.csv           # Symptom combinations per disease
-│   │   ├── description.csv           # Disease descriptions
-│   │   ├── precautions_df.csv        # Precautions per disease
-│   │   ├── medications.csv           # Medications per disease
-│   │   ├── diets.csv                 # Diet recommendations
-│   │   └── workout_df.csv            # Workout recommendations
-│   └── Drug reccomendation/
-│       └── medicine.csv              # 10,000+ medicine names + descriptions
 ├── utils/
-│   ├── style_v1.css                  # Global stylesheet
-│   ├── heart_disease.jpg             # Heart disease page banner image
-│   ├── medss.png                     # Drug recommendation banner image
-│   └── ph3.png / ph4.png             # Sidebar images
-└── requirements.txt
+├── vectorstore/
+├── home.py
+├── requirements.txt
+├── constraints.txt
+└── README.md
 ```
 
----
+## ⚙️ Local Setup
 
-## 🔬 Feature 1 — Disease Prediction & Medical Recommendation
+Clone the repository:
 
-**Page:** `1_Disease-Prediction-and-medical-recommendation.py`
-**Model:** `RandomForest.pkl` trained on 4,920 symptom-disease records across **41 diseases**
-
-### How It Works
-1. User enters symptoms (comma-separated keywords)
-2. **3-tier smart search** resolves each keyword:
-   - **Tier 1 — Substring match:** Scans all 132 symptom names for the keyword as a substring
-   - **Tier 2 — Disease name match:** If no symptom found, checks if keyword matches a disease name directly (e.g. typing `cold` → fetches **Common Cold** info)
-   - **Tier 3 — Fuzzy fallback:** Corrects spelling mistakes using `thefuzz`
-3. A 132-length binary vector is built and passed to the RandomForest model
-4. Predicted disease is shown with full information
-
-### Output Cards
-After prediction, displays 5 color-coded cards:
-| Card | Color | Content |
-|------|-------|---------|
-| About Disease | Green | Disease description |
-| Precautions | Yellow | 4 precautions with icons |
-| Medications | Pink | Medication list |
-| Diet | Teal | Recommended foods |
-| Workout | Indigo | Exercise recommendations |
-
-### Supported Diseases (41 total)
-Fungal infection, Allergy, GERD, Chronic cholestasis, Drug Reaction, Peptic ulcer, AIDS, Diabetes, Gastroenteritis, Bronchial Asthma, Hypertension, Migraine, Cervical spondylosis, Paralysis, Jaundice, Malaria, Chicken pox, Dengue, Typhoid, Hepatitis A/B/C/D/E, Alcoholic hepatitis, Tuberculosis, Common Cold, Pneumonia, Piles, Heart attack, Varicose veins, Hypothyroidism, Hyperthyroidism, Hypoglycemia, Osteoarthritis, Arthritis, Vertigo, Acne, UTI, Psoriasis, Impetigo
-
----
-
-## 💊 Feature 2 — Drug Recommendation
-
-**Page:** `2_drug_recommendation.py`
-**Model:** Pre-computed cosine similarity matrix (`similarity.joblib`) on 10,000+ medicines
-
-### How It Works
-1. User selects a medicine from the dropdown
-2. System finds the medicine index in `medicine_dict.pkl`
-3. Top 5 most similar medicines are retrieved from the similarity matrix
-4. Results shown with rank medals, color-coded cards, and **Buy Now** links to PharmEasy
-
-### UI Highlights
-- Ranked result cards (🥇🥈🥉4️⃣5️⃣) in 5 distinct colors
-- Drug description fetched from `medicine.csv`
-- 4 Medicine Safety Tips at the bottom
-
----
-
-## ❤️ Feature 3 — Heart Disease Risk Assessment
-
-**Page:** `3_heart_Disease_Risk_Assesment.py`
-**Model:** `EasyEnsembleClassifier` with `LightGBM` base estimator + `CatBoostEncoder`
-**Dataset:** BRFSS 2022 Survey (400,000+ patient records)
-
-### Input Sections
-Inputs are organized into 3 sections with 22 total features:
-
-| Section | Emoji | Fields |
-|---------|-------|--------|
-| Demographics | 👤 | Gender, Race/Ethnicity, Age Group |
-| Medical History | 🏥 | General Health, Heart Attack, Kidney Disease, Asthma, BMI, Diabetes, Stroke, Depression, Physical/Mental Health days, Walking difficulty, Healthcare provider, Checkup history, Doctor affordability |
-| Lifestyle | 🌿 | Smoking status, Sleep hours, Alcohol drinks/week, Binge drinking, Exercise |
-
-### Output — Dynamic Risk Score Card
-Color-coded card based on predicted risk:
-| Risk % | Color | Label |
-|--------|-------|-------|
-| ≤ 25% | 🟢 Green | Low Risk ✅ |
-| 26–40% | 🟡 Yellow | Moderate Risk |
-| 41–70% | 🟠 Orange | High Risk ⚠️ |
-| > 70% | 🔴 Red | Very High Risk ⚠️ |
-
-Also includes:
-- Large bold risk % display
-- Visual progress bar
-- SHAP explainability via donut chart showing top risk factors
-
----
-
-## 🤖 Feature 4 — Medibot (AI Medical Assistant)
-
-**Page:** `4_Medibot.py`
-**Model:** `all-MiniLM-L6-v2` (SentenceTransformer) + `googletrans`
-
-### How It Works
-1. User asks a medical question in any language
-2. Question is encoded and compared via cosine similarity to known disease-cure pairs in `dataset - Sheet1.csv`
-3. Best matching cure is returned and optionally translated
-
----
-
-## 🏥 Feature 5 — Hospital Recommendation
-
-**Page:** `5_Hospital_Recommendation.py`
-
-- 3-column input: Location + Hospital Type + Specialty
-- Styled Google Maps button to open search
-- Embedded live Google Maps iframe
-- Hospital selection tips section
-
----
-
-## 🎨 UI Enhancements Made
-
-All pages were redesigned with:
-- **Header banners** with relevant images + feature badge pills
-- **Colored section headers** with emoji icons
-- **Styled action buttons** with gradient backgrounds and hover effects
-- **Color-coded result cards** for all outputs
-- **Tip banners** with helpful instructions
-- **Footer** with attribution
-
----
-
-## 📦 Dependencies
-
-```
-streamlit
-pandas
-numpy
-scikit-learn
-lightgbm
-imbalanced-learn
-category_encoders
-shap
-plotly
-sentence-transformers
-googletrans==4.0.0-rc1
-thefuzz
-pillow
-joblib
+```bash
+git clone https://github.com/Saiyaswin/Telemedicine-Chart-with-AI-Symptom-Chart-Bot.git
+cd Telemedicine-Chart-with-AI-Symptom-Chart-Bot
 ```
 
-Install all:
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
 ```bash
 pip install -r requirements.txt
 ```
 
+After resolving the configuration and dependency issues listed below, launch the application:
+
+```bash
+streamlit run home.py
+```
+
+Application URL: http://localhost:8501
+
+## 🔐 Security and Responsible AI
+
+- API credentials must be managed outside source code.
+- Only trusted serialized model artifacts should be loaded.
+- Real patient information should not be used in public demonstrations.
+- Predictions and chatbot responses require clinical validation.
+- Medication-related outputs must not be used for treatment decisions.
+
+These are project safety requirements, not claims that all production security controls have been implemented.
+
+## ⚠️ Known Limitations
+
+- Medication dataset contains documented mapping inconsistencies.
+- Medibot contains a machine-specific dataset path that requires correction.
+- Translation dependency configuration requires review.
+- Model performance and clinical accuracy have not been independently validated.
+- Google Maps iframe availability may vary.
+- Credential handling requires a security review.
+
+## 🔮 Future Enhancements
+
+- Correct and independently validate healthcare datasets.
+- Improve model evaluation and calibration.
+- Implement secure environment-based configuration.
+- Add automated tests and reproducible installation.
+- Improve multilingual NLP capabilities.
+- Conduct independent security and clinical safety assessments.
+
+## 👨‍💻 Author
+
+**Vechham Sai Yaswin**
+
+Data Science Consultant Intern | AI & ML Graduate
+
+[GitHub](https://github.com/Saiyaswin) |
+[LinkedIn](https://www.linkedin.com/in/vechhamsaiyaswin/)
+
 ---
 
-## ⚠️ Known Issues
-
-1. **`medications.csv` data mismatch** — Some diseases have incorrect medication lists due to misaligned rows in the CSV (e.g. Heart Attack row shows Varicose Veins medications). Requires manual CSV correction.
-2. **Single-symptom predictions** — Entering only one symptom gives lower accuracy. Always provide 3–5 symptoms for the disease prediction feature.
-3. **Hospital map iframe** — Google Maps may block iframe embedding in some browsers due to X-Frame-Options restrictions.
-
----
-
-## 👤 Author
-
-Made with ❤️ by **Sai**
-- [GitHub](https://github.com/Saiyaswin)
-- © 2026
+*Exploring the intersection of Artificial Intelligence and Healthcare.*
